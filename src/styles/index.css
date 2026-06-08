@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ── Blind Bull Studios — design tokens (Tailwind v4) ───────────── */
+@theme {
+  --color-bg: #000000;
+  --color-surface: #0a0a0c;
+  --color-ink: #ffffff;
+  --color-accent: #00f5ff; /* cyan — primary interaction */
+  --color-blue: #0052ff; /* blue — depth / gradients */
+  --color-active: #60ff88; /* green — active state / accent only */
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ── Base ───────────────────────────────────────────────────────── */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #26272c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34353b;
+}
+
+/* ── Headline sheen — elegant cyan→blue flow for the hero accent ─── */
+@keyframes bb-sheen {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.bb-shine {
+  background-image: linear-gradient(
+    100deg,
+    #00f5ff 0%,
+    #cdefff 18%,
+    #0052ff 40%,
+    #00f5ff 60%,
+    #cdefff 78%,
+    #0052ff 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bb-sheen 8s linear infinite;
+}
+
+/* ── Traveling neon border beam (badge perimeter highlight) ─────── */
+@keyframes bb-border-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0turn);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+/* Decorative brand animation — intentionally exempt from reduced-motion so the
+   neon beam always travels the perimeter (higher specificity + !important beats
+   the global reduced-motion override below). */
+.bb-border-beam {
+  animation: bb-border-spin 4s linear infinite !important;
+}
+
+/* ── Ambient brand glow — subtle pulsing halo behind the logo ────── */
+/* Decorative; intentionally exempt from reduced-motion (slow and soft). */
+@keyframes bb-logo-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.bb-logo-glow {
+  animation: bb-logo-glow 3.6s ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
