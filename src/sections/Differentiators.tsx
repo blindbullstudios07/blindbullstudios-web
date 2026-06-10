@@ -48,7 +48,15 @@ export default function Differentiators() {
     >
       <div className="mx-auto max-w-3xl px-6 md:px-8 lg:px-12">
         <SectionHeader
-          eyebrow="[ WHY BLIND BULL ]"
+          eyebrow={
+            <>
+              [ WHY{' '}
+              <span translate="no" className="notranslate">
+                BLIND BULL
+              </span>{' '}
+              ]
+            </>
+          }
           titleId="why-title"
           title={
             <>

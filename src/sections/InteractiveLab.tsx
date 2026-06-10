@@ -96,7 +96,7 @@ export default function InteractiveLab() {
             <motion.li
               key={f.title}
               variants={fadeUp}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.04] md:p-7"
+              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#00f5ff]/40 hover:bg-white/[0.04] md:p-7"
             >
               <span
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-white/[0.02] transition-transform duration-300 group-hover:scale-110"

@@ -15,10 +15,10 @@ export default function BrandLogo({ className = '' }: Props) {
       aria-label="Blind Bull Studios — go to top"
       className={`group relative inline-flex items-center gap-3.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${className}`}
     >
-      {/* Ambient glow behind icon + wordmark */}
+      {/* Ambient glow behind icon + wordmark (static) */}
       <span
         aria-hidden="true"
-        className="bb-logo-glow pointer-events-none absolute -inset-x-5 -inset-y-3 -z-10 rounded-full bg-[#00f5ff]/20 blur-2xl"
+        className="pointer-events-none absolute -inset-x-5 -inset-y-3 -z-10 rounded-full bg-[#00f5ff]/15 blur-2xl"
       />
 
       {/* Monogram — triangular "BB" symbol */}
@@ -56,8 +56,10 @@ export default function BrandLogo({ className = '' }: Props) {
         </svg>
       </span>
 
-      {/* Wordmark — cohesive two-line lockup: uniform weight, tight tracking */}
-      <span className="flex flex-col leading-[1.12]">
+      {/* Wordmark — cohesive two-line lockup: uniform weight, tight tracking.
+          translate="no" + notranslate keep browser translators from mangling the
+          brand name (e.g. "BLIND BULL STUDIOS LLC"). */}
+      <span translate="no" className="notranslate flex flex-col leading-[1.12]">
         <span className="font-mono text-sm font-bold tracking-[0.1em] text-white sm:text-[15px]">
           BLIND BULL
         </span>

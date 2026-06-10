@@ -14,7 +14,10 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#00f5ff] shadow-[0_0_10px] shadow-[#00f5ff]" />
-            <span className="font-mono text-[11px] font-medium tracking-[0.34em] text-white/90">
+            <span
+              translate="no"
+              className="notranslate font-mono text-[11px] font-medium tracking-[0.34em] text-white/90"
+            >
               BLIND BULL STUDIOS
             </span>
           </div>
@@ -96,7 +99,13 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-white/55 md:flex-row md:px-8 lg:px-12">
-          <span>© 2026 Blind Bull Studios LLC. All rights reserved.</span>
+          <span>
+            © 2026{' '}
+            <span translate="no" className="notranslate">
+              Blind Bull Studios LLC
+            </span>
+            . All rights reserved.
+          </span>
           <div className="flex items-center gap-5">
             <a
               href="/privacy"

@@ -61,62 +61,74 @@ body {
   background: #34353b;
 }
 
-/* ── Headline sheen — elegant cyan→blue flow for the hero accent ─── */
-@keyframes bb-sheen {
-  to {
-    background-position: 200% center;
-  }
-}
-
+/* ── Headline accent — static cyan→blue gradient (no animation) ──── */
 .bb-shine {
   background-image: linear-gradient(
     100deg,
     #00f5ff 0%,
-    #cdefff 18%,
-    #0052ff 40%,
-    #00f5ff 60%,
-    #cdefff 78%,
-    #0052ff 100%
+    #cdefff 24%,
+    #0052ff 50%,
+    #00f5ff 76%,
+    #cdefff 100%
   );
-  background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: bb-sheen 8s linear infinite;
 }
 
-/* ── Traveling neon border beam (badge perimeter highlight) ─────── */
-@keyframes bb-border-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0turn);
-  }
+/* ── Orbiting light border — beam of light travelling the card edge ─ */
+@property --bb-orbit {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes bb-orbit-spin {
   to {
-    transform: translate(-50%, -50%) rotate(1turn);
+    --bb-orbit: 360deg;
   }
 }
 
-/* Decorative brand animation — intentionally exempt from reduced-motion so the
-   neon beam always travels the perimeter (higher specificity + !important beats
-   the global reduced-motion override below). */
-.bb-border-beam {
-  animation: bb-border-spin 4s linear infinite !important;
+.bb-orbit-border {
+  position: relative;
 }
 
-/* ── Ambient brand glow — subtle pulsing halo behind the logo ────── */
-/* Decorative; intentionally exempt from reduced-motion (slow and soft). */
-@keyframes bb-logo-glow {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.8;
-  }
+.bb-orbit-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--bb-orbit),
+    rgba(0, 245, 255, 0) 0deg,
+    rgba(0, 245, 255, 0.9) 16deg,
+    rgba(47, 111, 255, 0.5) 34deg,
+    rgba(0, 245, 255, 0) 64deg,
+    rgba(0, 245, 255, 0) 176deg,
+    rgba(0, 82, 255, 0.4) 200deg,
+    rgba(0, 245, 255, 0.12) 214deg,
+    rgba(0, 245, 255, 0) 238deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--bb-orbit-opacity, 0.75);
+  animation: bb-orbit-spin var(--bb-orbit-duration, 8s) linear infinite;
+  animation-delay: var(--bb-orbit-delay, 0s);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
-.bb-logo-glow {
-  animation: bb-logo-glow 3.6s ease-in-out infinite !important;
+.bb-orbit-border:hover::before,
+.bb-orbit-border:focus-within::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

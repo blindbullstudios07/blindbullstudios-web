@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import SectionHeader from '@/components/SectionHeader'
 
 const fieldClass =
@@ -32,9 +33,19 @@ function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
+/** Per-card timing for the orbiting light border (negative delays desync the beams). */
+function orbitStyle(duration: string, delay: string, opacity?: number): CSSProperties {
+  return {
+    '--bb-orbit-duration': duration,
+    '--bb-orbit-delay': delay,
+    ...(opacity !== undefined ? { '--bb-orbit-opacity': opacity } : {}),
+  } as CSSProperties
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  const reduced = useReducedMotion()
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -88,9 +99,15 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative scroll-mt-20 border-t border-white/5 bg-black py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/5 bg-black py-24 md:py-32"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 md:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
+      {/* Ambient corporate glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,245,255,0.07),rgba(0,82,255,0.04)_55%,transparent)] blur-2xl"
+      />
+
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-6 md:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <div>
           <SectionHeader
             eyebrow="[ CONTACT ]"
@@ -105,61 +122,99 @@ export default function Contact() {
               Direct contact
             </p>
 
-            <ul className="mt-5 space-y-4">
-              <li className="flex items-center gap-3.5">
-                <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/25 bg-[#00f5ff]/5 text-[#00f5ff]">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...lineIcon}>
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21a8 8 0 0 1 16 0" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
-                    Contact
-                  </span>
-                  <span className="block text-base text-white">Raul Cuicas</span>
-                </span>
-              </li>
-
-              <li className="flex items-center gap-3.5">
-                <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/25 bg-[#00f5ff]/5 text-[#00f5ff]">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...lineIcon}>
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
-                    Email
-                  </span>
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    className="block text-base text-white transition-colors hover:text-[#00f5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            <div className="mt-5 space-y-4">
+              {/* Principal contact — founder card */}
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                style={orbitStyle('9s', '0s')}
+                className="bb-orbit-border relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 shadow-[0_24px_60px_-32px_rgba(0,245,255,0.25)]"
+              >
+                <div className="flex items-center gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/30 bg-gradient-to-br from-[#00f5ff]/15 to-[#0052ff]/10 font-display text-lg font-semibold tracking-[0.08em] text-[#00f5ff]"
                   >
-                    {EMAIL}
-                  </a>
-                </span>
-              </li>
-
-              <li className="flex items-center gap-3.5">
-                <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/25 bg-[#00f5ff]/5 text-[#00f5ff]">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...lineIcon}>
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
-                    Phone
+                    RC
                   </span>
-                  <a
-                    href={`tel:${PHONE_E164}`}
-                    className="block text-base text-white transition-colors hover:text-[#00f5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                  >
-                    {PHONE_DISPLAY}
-                  </a>
-                </span>
-              </li>
-            </ul>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#00f5ff]/85">
+                      Principal contact
+                    </p>
+                    <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-white">
+                      Raul Cuicas
+                    </p>
+                    <p className="mt-0.5 text-sm text-white/55">
+                      Founder &amp; Lead Engineer — Blind Bull Studios
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <span className="flex items-center gap-2 text-xs text-white/65">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#60ff88]/60" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#60ff88]" />
+                    </span>
+                    Available for new engagements
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
+                    Direct · No intermediaries
+                  </span>
+                </div>
+              </motion.div>
+
+              {/* Channels — email & phone cards */}
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.55, ease: 'easeOut', delay: 0.12 }}
+                className="grid gap-4 sm:grid-cols-2"
+              >
+                <a
+                  href={`mailto:${EMAIL}`}
+                  style={orbitStyle('11s', '-4s')}
+                  className="bb-orbit-border group relative flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                >
+                  <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/25 bg-[#00f5ff]/5 text-[#00f5ff]">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...lineIcon}>
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                      Email
+                    </span>
+                    <span className="block truncate text-[15px] text-white transition-colors group-hover:text-[#00f5ff]">
+                      {EMAIL}
+                    </span>
+                  </span>
+                </a>
+
+                <a
+                  href={`tel:${PHONE_E164}`}
+                  style={orbitStyle('11s', '-9s')}
+                  className="bb-orbit-border group relative flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                >
+                  <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#00f5ff]/25 bg-[#00f5ff]/5 text-[#00f5ff]">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" {...lineIcon}>
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                      Phone
+                    </span>
+                    <span className="block truncate text-[15px] text-white transition-colors group-hover:text-[#00f5ff]">
+                      {PHONE_DISPLAY}
+                    </span>
+                  </span>
+                </a>
+              </motion.div>
+            </div>
 
             {/* WhatsApp CTA */}
             <a
@@ -175,7 +230,18 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+        <div
+          style={orbitStyle('14s', '-6s', 0.5)}
+          className="bb-orbit-border rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8"
+        >
+          <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/55">
+              Project brief
+            </p>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/30">
+              Reviewed personally
+            </span>
+          </div>
           {status === 'success' ? (
             <div
               role="status"

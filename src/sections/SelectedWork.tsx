@@ -3,18 +3,44 @@ import SectionHeader from '@/components/SectionHeader'
 import { containerVariants, fadeUp } from '@/lib/motion'
 
 /**
- * SelectedWork — honest proof for a young studio: the flagship example is this
- * very website (real, live, in production). No invented clients or figures. An
- * invitation card turns the early-stage portfolio into a founding-client pitch.
+ * SelectedWork — honest proof for a young studio: this very website is the
+ * flagship case study (real, live, inspectable). Proof points + REAL Lighthouse
+ * scores (measured 2026-06-08, mobile), plus a founding-client invitation. No
+ * invented clients or figures.
  */
-const work = [
-  {
-    tag: 'LIVE SITE',
-    title: 'Blind Bull Studios',
-    desc: 'This very website — designed and built in-house with our full React, Vite and TypeScript stack: fast, accessible and fully custom.',
-    status: 'IN PRODUCTION',
-  },
+
+const proof = [
+  'Custom React + Vite + TypeScript — no templates',
+  'Core Web Vitals–optimized, fast on every device',
+  'SEO-ready: meta, Open Graph, JSON-LD, sitemap',
+  'Accessible: semantic, keyboard, reduced-motion',
+  'Global delivery + automatic HTTPS on Cloudflare',
 ] as const
+
+/** Real, measured scores (Google Lighthouse, mobile). */
+const scores = [
+  { label: 'Performance', value: 98 },
+  { label: 'Accessibility', value: 96 },
+  { label: 'Best Practices', value: 100 },
+  { label: 'SEO', value: 100 },
+] as const
+
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#00f5ff]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8.5 6.5 12 13 4.5" />
+    </svg>
+  )
+}
 
 export default function SelectedWork() {
   const reduced = useReducedMotion()
@@ -28,96 +54,130 @@ export default function SelectedWork() {
         <SectionHeader
           eyebrow="[ OUR WORK ]"
           titleId="work-title"
-          title="Proof you can see right now."
-          support="We're a young studio, and the clearest example of our work is the site you're reading. Your project could be the next one featured here."
+          title="The proof is the site you're on."
+          support="We're a new studio — so instead of stock screenshots, here's a build you can inspect right now, top to bottom."
         />
 
-        <motion.ul
-          variants={containerVariants}
-          initial={reduced ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid gap-4 sm:grid-cols-2"
+        {/* Flagship case study */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-6 md:p-10"
         >
-          {work.map((w, i) => (
-            <motion.li
-              key={w.title}
-              variants={fadeUp}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-colors duration-300 hover:border-[#00f5ff]/40"
-            >
-              {/* Abstract visual panel (no screenshots / no fake imagery) */}
-              <div
-                className="relative h-40 border-b border-white/10"
-                style={{
-                  background:
-                    'radial-gradient(120% 120% at 80% 0%, rgba(0,82,255,0.18), transparent 60%), linear-gradient(180deg, rgba(0,245,255,0.05), transparent 70%)',
-                }}
-              >
-                <div
-                  className="absolute inset-0 opacity-[0.5]"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-                    backgroundSize: '28px 28px',
-                    maskImage:
-                      'radial-gradient(ellipse at center, #000 30%, transparent 75%)',
-                  }}
-                />
-                <span className="absolute bottom-3 right-4 font-mono text-5xl font-bold text-white/[0.08]">
-                  {String(i + 1).padStart(2, '0')}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[#0052ff]/[0.09] via-transparent to-transparent"
+          />
+
+          <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+            {/* Left — the case */}
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.25em]">
+                <span className="flex items-center gap-1.5 text-[#60ff88]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#60ff88] shadow-[0_0_8px] shadow-[#60ff88]" />
+                  Live · In production
                 </span>
+                <a
+                  href="https://blindbullstudios.com"
+                  className="text-white/55 transition-colors hover:text-[#00f5ff]"
+                >
+                  blindbullstudios.com
+                </a>
               </div>
 
-              <div className="p-6">
-                <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em]">
-                  <span className="text-[#00f5ff]">{w.tag}</span>
-                  <span className="flex items-center gap-1.5 text-white/55">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#60ff88] shadow-[0_0_8px] shadow-[#60ff88]" />
-                    {w.status}
-                  </span>
-                </div>
-                <h3 className="text-lg font-semibold text-white">{w.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-white/60">{w.desc}</p>
-              </div>
-            </motion.li>
-          ))}
-
-          {/* Invitation — founding-client pitch (honest, no invented work) */}
-          <motion.li
-            variants={fadeUp}
-            className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.01] p-8 text-center transition-colors duration-300 hover:border-[#00f5ff]/40"
-          >
-            <span className="mb-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#60ff88]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#60ff88] shadow-[0_0_8px] shadow-[#60ff88]" />
-              Available
-            </span>
-            <h3 className="font-display text-xl font-semibold text-white">Your website here</h3>
-            <p className="mt-2 max-w-xs text-base leading-relaxed text-white/60">
-              We&apos;re selecting our first featured projects. Build yours with us and
-              showcase it in this space.
-            </p>
-            <a
-              href="#contact"
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#00f5ff] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-            >
-              Start Your Website
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
+              <h3
+                translate="no"
+                className="notranslate mt-4 font-display text-2xl font-semibold text-white md:text-3xl"
               >
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
-          </motion.li>
-        </motion.ul>
+                Blind Bull Studios
+              </h3>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-white/65">
+                The site you&apos;re reading is our flagship build — designed and engineered
+                end to end with the same stack and standards we bring to every client
+                project.
+              </p>
+
+              <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-1">
+                {proof.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5 text-base text-white/75">
+                    <CheckIcon />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right — real measured scores */}
+            <div className="flex flex-col justify-center">
+              <motion.div
+                variants={containerVariants}
+                initial={reduced ? 'visible' : 'hidden'}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                className="grid grid-cols-2 gap-3"
+              >
+                {scores.map((s) => (
+                  <motion.div
+                    key={s.label}
+                    variants={fadeUp}
+                    className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center transition-colors duration-300 hover:border-[#00f5ff]/40"
+                  >
+                    <div className="font-display text-4xl font-bold text-white">
+                      {s.value}
+                      <span className="align-top text-base font-medium text-white/40">/100</span>
+                    </div>
+                    <div className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
+                      {s.label}
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+              <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                Measured with Google Lighthouse · mobile
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Founding-client invitation */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="mt-6 flex flex-col items-center justify-between gap-5 rounded-2xl border border-dashed border-white/15 bg-white/[0.01] px-6 py-7 text-center sm:flex-row sm:text-left md:px-8"
+        >
+          <div>
+            <h3 className="font-display text-xl font-semibold text-white">
+              Your project could be next.
+            </h3>
+            <p className="mt-1 text-base leading-relaxed text-white/60">
+              We&apos;re selecting our first featured clients — build yours with us and
+              showcase it here.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#00f5ff] to-[#2f6fff] px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#050505] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_-8px_rgba(0,245,255,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          >
+            Start Your Website
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </a>
+        </motion.div>
       </div>
     </section>
   )

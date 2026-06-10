@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 
 type Props = {
-  eyebrow: string
+  eyebrow: ReactNode
   titleId: string
   title: ReactNode
   support?: string

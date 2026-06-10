@@ -4,9 +4,8 @@ import { containerVariants, fadeUp } from '@/lib/motion'
 
 /**
  * Tailored — the core promise: every website is personalized to the client.
- * Two-column editorial: left states the promise with selectable "style
- * direction" chips; right lists what we adapt to you, each with a color marker.
- * Minimalist, reduced-motion aware. No large mockups.
+ * Two-column editorial: left states the promise; right lists what we adapt to
+ * you, each with a color marker. Minimalist, reduced-motion aware.
  */
 
 const stroke = {
@@ -16,14 +15,6 @@ const stroke = {
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
 }
-
-const directions = [
-  { label: 'Minimal', accent: '#00f5ff' },
-  { label: 'Bold', accent: '#2dd4bf' },
-  { label: 'Editorial', accent: '#3b82f6' },
-  { label: 'Corporate', accent: '#8b8cff' },
-  { label: 'Playful', accent: '#38bdf8' },
-]
 
 type Aspect = {
   title: string
@@ -35,7 +26,7 @@ type Aspect = {
 const aspects: Aspect[] = [
   {
     title: 'Visual Style',
-    desc: 'Minimal, bold, editorial or corporate — the look is matched to your brand.',
+    desc: 'The whole look and feel is shaped around your brand — its personality, your market and the impression you want to make — so the design feels like a natural extension of your business, never a generic theme.',
     accent: '#00f5ff',
     glyph: (
       <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
@@ -128,27 +119,9 @@ export default function Tailored() {
             the result feels unmistakably yours, not something assembled from a theme.
           </p>
 
-          {/* Style direction chips */}
-          <div className="mt-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/55">
-              Pick a direction — or bring your own
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {directions.map((d) => (
-                <span
-                  key={d.label}
-                  className="rounded-full border bg-white/[0.02] px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors"
-                  style={{ color: d.accent, borderColor: `${d.accent}59` }}
-                >
-                  {d.label}
-                </span>
-              ))}
-            </div>
-          </div>
-
           <a
             href="#contact"
-            className="group mt-9 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#00f5ff] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#00f5ff] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
           >
             Start Your Website
             <svg

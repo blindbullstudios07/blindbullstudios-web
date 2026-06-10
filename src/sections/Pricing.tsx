@@ -2,9 +2,10 @@ import { motion, useReducedMotion } from 'motion/react'
 import { containerVariants, fadeUp } from '@/lib/motion'
 
 /**
- * Pricing — packages without fixed prices. Each engagement is quoted after a
- * free analysis of the client's goals and scope ("custom quote"). Three tiers,
- * the middle one highlighted. Premium, minimalist, reduced-motion aware.
+ * Pricing — three intentional tiers framed as a growth journey
+ * (Foundation → Momentum → Enterprise). No fixed prices: each engagement is a
+ * custom quote after a free scope analysis. Cumulative "everything in X, plus"
+ * structure anchors value; the middle tier is recommended. Reduced-motion aware.
  */
 
 const stroke = {
@@ -19,6 +20,7 @@ type Plan = {
   name: string
   tagline: string
   forWho: string
+  intro: string
   includes: string[]
   featured?: boolean
   accent: string
@@ -26,43 +28,46 @@ type Plan = {
 
 const plans: Plan[] = [
   {
-    name: 'Launch',
-    tagline: 'One focused page that converts.',
-    forWho: 'Launches, campaigns and product validation.',
+    name: 'Foundation',
+    tagline: 'Establish a strong first presence.',
+    forWho: 'Brands launching or refreshing their presence online.',
     accent: '#2dd4bf',
+    intro: 'Includes',
     includes: [
-      'Single custom-designed page',
+      'Custom-designed website, core pages',
       'Conversion-focused structure',
-      'Mobile & SEO ready',
-      'Contact / lead-capture form',
-      'Fast launch',
+      'Mobile-first and SEO-ready',
+      'Contact & lead-capture forms',
+      'Launch on fast, secure hosting',
     ],
   },
   {
-    name: 'Grow',
-    tagline: 'A complete website for your company.',
-    forWho: 'Companies that need a full, credible presence.',
+    name: 'Momentum',
+    tagline: 'A complete platform built to grow.',
+    forWho: 'Companies ready to attract and convert at scale.',
     accent: '#00f5ff',
     featured: true,
+    intro: 'Everything in Foundation, plus',
     includes: [
-      'Multi-page custom design',
-      'Full SEO & performance tuning',
-      'Forms & third-party integrations',
-      'Analytics & launch support',
-      'Post-launch support window',
+      'Full multi-page custom platform',
+      'Advanced SEO & performance tuning',
+      'Integrations: booking, CRM, analytics',
+      'Content & messaging guidance',
+      'Post-launch support & optimization',
     ],
   },
   {
-    name: 'Scale',
-    tagline: 'Commerce, apps and complex builds.',
-    forWho: 'E-commerce, web apps and integrations.',
+    name: 'Enterprise',
+    tagline: 'Advanced systems, built to scale.',
+    forWho: 'E-commerce, web apps and complex builds.',
     accent: '#8b8cff',
+    intro: 'Everything in Momentum, plus',
     includes: [
-      'E-commerce or web application',
-      'Custom functionality',
-      'Advanced integrations',
-      'Scalable architecture',
-      'Ongoing partnership',
+      'E-commerce or custom web application',
+      'Bespoke functionality & automations',
+      'Third-party & API integrations',
+      'Scalable, observable architecture',
+      'Ongoing partnership & roadmap',
     ],
   },
 ]
@@ -109,14 +114,14 @@ export default function Pricing() {
             id="pricing-title"
             className="font-display text-3xl font-semibold tracking-tight text-white md:text-5xl"
           >
-            Packages built
+            Built for your
             <br />
-            <span className="bb-shine">around your needs.</span>
+            <span className="bb-shine">stage of growth.</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/60">
             No fixed price tags. Every project is quoted after a free analysis of
             your goals and scope — you pay for exactly what your site needs, nothing
-            more. Here&apos;s where most clients start.
+            more. Choose the starting point that fits where your business is today.
           </p>
         </motion.div>
 
@@ -135,25 +140,23 @@ export default function Pricing() {
               className={`relative flex flex-col rounded-2xl border bg-white/[0.02] p-6 transition duration-300 md:p-8 ${
                 p.featured
                   ? 'border-[#00f5ff]/40 shadow-[0_0_50px_-18px_rgba(0,245,255,0.6)] lg:-translate-y-3'
-                  : 'border-white/10 hover:border-white/20'
+                  : 'border-white/10 hover:border-[#00f5ff]/40'
               }`}
             >
               {p.featured && (
                 <span className="absolute right-6 top-6 rounded-full border border-[#00f5ff]/40 bg-[#00f5ff]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#00f5ff]">
-                  Most popular
+                  Recommended
                 </span>
               )}
 
               <span
-                className="font-mono text-[11px] uppercase tracking-[0.25em]"
+                className="font-display text-xl font-bold"
                 style={{ color: p.accent }}
               >
                 {p.name}
               </span>
-              <h3 className="mt-3 font-display text-xl font-semibold text-white">
-                {p.tagline}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/50">{p.forWho}</p>
+              <p className="mt-2 text-base font-medium text-white">{p.tagline}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/55">{p.forWho}</p>
 
               {/* Price slot — custom quote */}
               <div className="mt-6 border-y border-white/10 py-4">
@@ -161,7 +164,10 @@ export default function Pricing() {
                 <p className="mt-1 text-sm text-white/60">Tailored to your project</p>
               </div>
 
-              <ul className="mt-6 flex flex-1 flex-col gap-3">
+              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
+                {p.intro}
+              </p>
+              <ul className="mt-4 flex flex-1 flex-col gap-3">
                 {p.includes.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-base text-white/75">
                     <CheckIcon color={p.accent} />

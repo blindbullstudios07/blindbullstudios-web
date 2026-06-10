@@ -167,7 +167,7 @@ export default function Capabilities() {
           </div>
           <h2
             id="capabilities-title"
-            className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl"
+            className="font-display text-3xl font-semibold tracking-tight text-white md:text-5xl"
           >
             Websites designed
             <br />

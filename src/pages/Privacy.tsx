@@ -63,8 +63,11 @@ export default function Privacy() {
         </p>
 
         <p className="mt-8 text-base leading-relaxed text-white/70">
-          This Privacy Policy explains how <strong className="text-white">Blind Bull
-          Studios LLC</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information when you
+          This Privacy Policy explains how{' '}
+          <strong translate="no" className="notranslate text-white">
+            Blind Bull Studios LLC
+          </strong>{' '}
+          (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information when you
           visit <strong className="text-white">blindbullstudios.com</strong> or contact us
           through this website.
         </p>
@@ -103,6 +106,11 @@ export default function Privacy() {
               metadata) to deliver content securely.
             </li>
             <li>
+              <strong className="text-white">Cloudflare Web Analytics</strong> — provides
+              privacy-first, cookieless traffic statistics; it sets no cookies and collects
+              no personal data.
+            </li>
+            <li>
               <strong className="text-white">Google Fonts</strong> — fonts are loaded from
               Google&rsquo;s servers, which may receive your browser&rsquo;s IP address when
               rendering the page.
@@ -110,11 +118,17 @@ export default function Privacy() {
           </ul>
         </Section>
 
-        <Section title="Cookies & tracking">
+        <Section title="Cookies & analytics">
           <p>
             This website does not set advertising or tracking cookies, and it does not run
-            third-party advertising trackers. If we add privacy-friendly, cookieless
-            analytics in the future, we will update this page.
+            third-party advertising trackers.
+          </p>
+          <p>
+            We use <strong className="text-white">Cloudflare Web Analytics</strong> to
+            understand aggregate traffic and site performance. It is privacy-first and{' '}
+            <strong className="text-white">cookieless</strong> — it does not use cookies,
+            does not fingerprint visitors, and collects no personal data. This is why the
+            site needs no cookie banner.
           </p>
         </Section>
 
@@ -168,7 +182,13 @@ export default function Privacy() {
 
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-white/55 md:flex-row md:px-8 lg:px-12">
-          <span>© 2026 Blind Bull Studios LLC. All rights reserved.</span>
+          <span>
+            © 2026{' '}
+            <span translate="no" className="notranslate">
+              Blind Bull Studios LLC
+            </span>
+            . All rights reserved.
+          </span>
           <a href="/" className="transition-colors hover:text-[#00f5ff]">
             blindbullstudios.com
           </a>
