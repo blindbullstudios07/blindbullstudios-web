@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import SectionHeader from '@/components/SectionHeader'
 
 const fieldClass =
-  'w-full rounded-lg border border-white/15 bg-white/[0.03] px-4 py-3 text-base text-white placeholder:text-white/30 transition-colors focus:border-[#00f5ff]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff]/50'
+  'w-full rounded-lg border border-white/15 bg-white/[0.03] px-4 py-3 text-base text-white placeholder:text-white/45 transition-colors focus:border-[#00f5ff]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f5ff]/50'
 const labelClass =
   'mb-1.5 block font-mono text-xs uppercase tracking-[0.25em] text-white/50'
 
@@ -159,7 +159,7 @@ export default function Contact() {
                     </span>
                     Available for new engagements
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
                     Direct · No intermediaries
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export default function Contact() {
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/55">
               Project brief
             </p>
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/30">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
               Reviewed personally
             </span>
           </div>
